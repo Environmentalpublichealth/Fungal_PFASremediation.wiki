@@ -28,3 +28,4 @@ module load FastQC/0.11.9-Java-11
 mkdir fastQC
 fastqc -o fastQC -f fastq -t 4 -d $SCRATCH/tmp ../../genomes/rawdata/S7/demultiplexed/RESUB-A.subreads.fastq.gz
 ```
+Doesn't really work...not producing quality information. 
