@@ -21,6 +21,16 @@ Update conda and try again.
 ```
 Asked the help desk for help. A `SMRT-Link/10.1.0.119588-cli-tools-only` module has all pacbio tools, use packages from there. [Reference guide](https://urldefense.com/v3/__https://www.pacb.com/wp-content/uploads/SMRT_Tools_Reference_Guide_v10.2.pdf__;!!KwNVnqRv!BnS5Fm2LijkYlHxVuFo01O5ydZNjETe8TNoiAtPWouMvSaVcAIRhu1LXhh3JkSYu0WY5KMh8XcU2T_TZqzx6ug$). Run with a batch script:
 ```bash
+#!/bin/bash
+#
+##NECESSARY JOB SPECIFICATIONS
+#SBATCH --job-name=pbccs
+#SBATCH --time=06:00:00
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+#SBATCH --mem=48G
+#SBATCH --output=Out.%j
 
 module load SMRT-Link/10.1.0.119588-cli-tools-only
+ccs --hifi-kinetics --num-threads 24 ../../rawdata/S7/demultiplexed/RESUB-A.Cr54278220620A01.subreads.bam ./S7.ccs.bam
 ```
