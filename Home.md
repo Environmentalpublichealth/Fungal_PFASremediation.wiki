@@ -1,5 +1,5 @@
 Welcome to the Fungal_PFASremediation wiki!
 
-[[HiFi QC]]
+[[Long read QC]]
 
 [[Generate CCS reads]]
