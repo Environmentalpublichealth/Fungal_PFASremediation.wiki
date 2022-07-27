@@ -1,5 +1,8 @@
 Welcome to the Fungal_PFASremediation wiki!
 
+# HiFi PacBio Genome Assembly
 [[Long read QC]]
 
 [[Generate HiFi reads]]
+
+[[K-mer analysis]]
