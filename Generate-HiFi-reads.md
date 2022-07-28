@@ -34,3 +34,9 @@ Asked the help desk for help. A `SMRT-Link/10.1.0.119588-cli-tools-only` module 
 module load SMRT-Link/10.1.0.119588-cli-tools-only
 ccs --hifi-kinetics --num-threads 24 ../../rawdata/S7/demultiplexed/RESUB-A.Cr54278220620A01.subreads.bam ./S7.ccs.bam
 ```
+## Count read length in bam file
+```
+module load GCC/11.2.0
+module load SAMtools/1.14
+samtools view test.bam | awk '{print length($10)}' | head -1000 | sort -u
+```
