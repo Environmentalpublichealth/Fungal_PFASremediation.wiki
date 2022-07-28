@@ -31,9 +31,10 @@ Asked the help desk for help. A `SMRT-Link/10.1.0.119588-cli-tools-only` module 
 #SBATCH --mem=48G
 #SBATCH --output=Out.%j
 
-module load SMRT-Link/10.1.0.119588-cli-tools-only
+module load SMRT-Link/11.0.0.146107-cli-tools-only
 ccs --hifi-kinetics --num-threads 24 ../../rawdata/S7/demultiplexed/RESUB-A.Cr54278220620A01.subreads.bam ./S7.ccs.bam
 ```
+
 ## Count read length in bam file
 ```
 module load GCC/11.2.0
@@ -44,7 +45,13 @@ Doesn't seem right....run the same protocol on undemultiplex subreads and demult
 ```bash
 lima S7raw.ccs.bam adapters_all.fa S7raw.ccs.fa --hifi-preset SYMMETRIC
 ```
-Barcodes obtained from pacbio website, adapter sequences are in the `Cr54278220620A01.subreadset.xml` file. Combined them all as `adapter.all`.
+Must use SMRT-link 11.0.0 version.       
+Barcodes obtained from pacbio website, adapter sequences are in the `Cr54278220620A01.subreadset.xml` file. `RESUB-A.Cr54278220620A01.subreadset.xml` has the information about which barcode is used for sample A. Use this barcode to extract reads. 68,107 reads were obtained as CCS(HiFi) reads.
+
+Count total bases:
+```bash
+grep -v ">" S7raw.ccs.fa | wc | awk '{print $3-$1}' # output 897,513,555 - 22x of the genome size
+```
 
 To confirm the data is correct, I mapped the reads back to a D.squalens genome
 ```bash
