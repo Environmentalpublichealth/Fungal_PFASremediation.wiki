@@ -58,3 +58,22 @@ module load GCC/11.2.0
 module load SAMtools
 samtools flagstat aln.sam
 ```
+Samtools output:
+```txt
+168727 + 0 in total (QC-passed reads + QC-failed reads)
+68352 + 0 primary
+27334 + 0 secondary
+73041 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+163037 + 0 mapped (96.63% : N/A)
+62662 + 0 primary mapped (91.68% : N/A)
+0 + 0 paired in sequencing
+0 + 0 read1
+0 + 0 read2
+0 + 0 properly paired (N/A : N/A)
+0 + 0 with itself and mate mapped
+0 + 0 singletons (N/A : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```
