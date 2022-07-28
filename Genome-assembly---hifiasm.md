@@ -40,3 +40,10 @@ L50	51
 L75	126
 # N's per 100 kbp	0.00
 ```
+## Assess genome completeness
+```bash
+module load GCC/10.2.0  OpenMPI/4.0.5
+module load BUSCO/5.1.2
+busco -i S7.p_ctg.fa -l busco_downloads/lineages/agaricomycetes_odb10 -o busco_out -m genome --offline
+```
+HPRC has no internet in the compute node, download lineage files first and run with the option `--offline`. 
