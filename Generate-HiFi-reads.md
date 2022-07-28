@@ -45,3 +45,16 @@ Doesn't seem right....run the same protocol on undemultiplex subreads and demult
 lima S7raw.ccs.bam adapters_all.fa S7raw.ccs.fa --hifi-preset SYMMETRIC
 ```
 Barcodes obtained from pacbio website, adapter sequences are in the `Cr54278220620A01.subreadset.xml` file. Combined them all as `adapter.all`.
+
+To confirm the data is correct, I mapped the reads back to a D.squalens genome
+```bash
+module load GCCcore/10.3.0
+module load minimap2/2.23
+minimap2 -ax map-hifi ../../Dicsqu463_1_AssemblyScaffolds.fasta ../ccs/S7raw.ccs.fa > aln.sam
+```
+Check mapping stats
+```bash
+module load GCC/11.2.0
+module load SAMtools
+samtools flagstat aln.sam
+```
