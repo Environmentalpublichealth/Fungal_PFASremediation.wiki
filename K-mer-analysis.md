@@ -5,6 +5,12 @@ cd /scratch/user/jialiyu/PFAS/genomes/assemblyS7_July2022/jellyfish
 module load GCC/11.2.0
 module load Jellyfish/2.3.0
 
-jellyfish bc -m 21 -s 100G -t 16 -o homo_sapiens.bc homo_sapiens.fa
-jellyfish count -m 21 -s 3G -t 16 --bc homo_sapiens.bc homo_sapiens.fa
+jellyfish count -C -m 21 -s 1G -t 16 --bc homo_sapiens.fa
 ```
+Must be unzip file as input, zip fq or fa is not accepted.  
+
+Create histogram
+```bash
+jellyfish histo -o reads.histo  mer_counts.jf
+```
+Move `.histo` file to R for plot and estimate genome size. 
