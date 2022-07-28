@@ -40,3 +40,8 @@ module load GCC/11.2.0
 module load SAMtools/1.14
 samtools view test.bam | awk '{print length($10)}' | head -1000 | sort -u
 ```
+Doesn't seem right....run the same protocol on undemultiplex subreads and demultiplex with lima.
+```bash
+lima S7raw.ccs.bam adapters_all.fa S7raw.ccs.fa --hifi-preset SYMMETRIC
+```
+Barcodes obtained from pacbio website, adapter sequences are in the `Cr54278220620A01.subreadset.xml` file. Combined them all as `adapter.all`.
