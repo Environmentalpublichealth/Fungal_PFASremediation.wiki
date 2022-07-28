@@ -6,3 +6,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Generate HiFi reads]]
 
 [[K-mer analysis]]
+
+[[Genome assembly - hifiasm]]
