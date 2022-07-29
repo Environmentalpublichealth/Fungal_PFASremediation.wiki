@@ -35,3 +35,16 @@ assembly_directory='S7_canu'
 canu useGrid=false -p $prefix -d $assembly_directory genomeSize=$genome_size \
   -pacbio-hifi $pacbio_raw_reads $stop_on_low_coverage
 ```
+
+Genome assembly quality
+```bash
+# contigs	1098
+Largest contig	905639
+Total length	62015071
+GC (%)	55.30
+N50	76423
+N75	40317
+L50	191
+L75	473
+# N's per 100 kbp	0.00
+```
