@@ -8,3 +8,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[K-mer analysis]]
 
 [[Genome assembly - hifiasm]]
+
+[[Genome assembly - hiCanu]]
