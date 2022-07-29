@@ -12,3 +12,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Genome assembly - hiCanu]]
 
 [[Genome assembly - IPA]]
+
+[[Genome assembly - wtdbg2]]
