@@ -1,9 +1,11 @@
 ```bash
+module load GCC/10.2.0  OpenMPI/4.0.5 MaSuRCA/4.0.9-Perl-5.32.0
 cd $SCRATCH/PFAS/genomes/assemlyS7_July2022
 mkdir samba
 cd samba
-samba.sh -r ../wtdbg2/S7.ctg.fa -q ../../rawdata/S7/demultiplexed/RESUB-A.subreads.fasta -d pbclr -t 4
-```
+samba.sh -r ../wtdbg2/S7.ctg.fa -d asm -q ../../Dicsq1_AssemblyScaffolds.fasta -t 4
+```ls -lh
+
 
 QUAST output
 ```txt
@@ -17,3 +19,4 @@ L50	40
 L75	105
 # N's per 100 kbp	0.00
 ```
+N50 even decrease from the original assembly...Change to another strategy, using reference genome for scaffolding. 
