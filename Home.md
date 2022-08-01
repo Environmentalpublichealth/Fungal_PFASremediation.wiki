@@ -16,3 +16,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Genome assembly - wtdbg2]]
 
 [[Fitering mitochondrial genome]]
+
+[[Gap closing - TGS-GapCloser]]
