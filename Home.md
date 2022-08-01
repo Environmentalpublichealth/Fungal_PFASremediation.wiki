@@ -14,3 +14,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Genome assembly - IPA]]
 
 [[Genome assembly - wtdbg2]]
+
+[[Fitering mitochondrial genome]]
