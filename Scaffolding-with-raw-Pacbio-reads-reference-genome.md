@@ -31,6 +31,13 @@ module load GCCcore/10.3.0
 module load minimap2/2.23
 minimap2 -x map-pb ../wtdbg2/S7.ctg.fa ../../rawdata/S7/demultiplexed/RESUB-A.subreads.fasta > aln.mm
 ```
+Load LRScaf
+```bash
+module load LRScaf/1.1.10-Java-1.8
+# To execute Trimmomatic run: java -jar $EBROOTLRSCAF/LRScaf-1.1.10.jar
+```
 Run LRScaf
 ```bash
+mkdir scaf_out
+java -jar $EBROOTLRSCAF/LRScaf-1.1.10.jar -c ../wtdbg2/S7.ctg.fa -a aln.mm -t mm -o scaf_out
 ```
