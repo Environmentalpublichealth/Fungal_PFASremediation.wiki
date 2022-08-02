@@ -7,5 +7,5 @@ cd /scratch/user/jialiyu/PFAS/genomes/mitogenome
 makeblastdb -in Dsq_mitogenomes.fasta -dbtype nucl
 # run Blast
 cd /scratch/user/jialiyu/PFAS/genomes/assemblyS7_July2022/filterMito
-blastn -query ../wtdbg2/S7.ctg.fa -out ./blast_mito.tsv -evalue 1e-10 -db ../../mitogenome/Dsq_mitogenomes.fasta -outfmt 6
+blastn -query ../DsqS7.assembly.v1.fasta -out ./blast_mito.tsv -evalue 1e-10 -db ../../mitogenome/Dsq_mitogenomes.fasta -outfmt 6
 ```
