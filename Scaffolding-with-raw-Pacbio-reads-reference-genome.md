@@ -1,3 +1,5 @@
+# SAMBA
+
 ```bash
 module load GCC/10.2.0  OpenMPI/4.0.5 MaSuRCA/4.0.9-Perl-5.32.0
 cd $SCRATCH/PFAS/genomes/assemlyS7_July2022
@@ -20,3 +22,15 @@ L75	105
 # N's per 100 kbp	0.00
 ```
 N50 even decrease from the original assembly...Change to another strategy, using reference genome for scaffolding. 
+
+# LRScaf
+First map subreads to the assembly by minimap2
+```bash
+module purge
+module load GCCcore/10.3.0
+module load minimap2/2.23
+minimap2 -x map-pb ../wtdbg2/S7.ctg.fa ../../rawdata/S7/demultiplexed/RESUB-A.subreads.fasta > aln.mm
+```
+Run LRScaf
+```bash
+```
