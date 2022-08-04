@@ -20,3 +20,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Filtering mitochondrial genome]]
 
 [[Gap closing - TGS-GapCloser]]
+
+[[Genome annotation - Maker2]]
