@@ -20,3 +20,12 @@ gth -genomic ../repeatMasker1/S7.hifiasm.primary.fasta.masked \
 -protein ../Dicsqu_proteins_all.fasta -gff3out \
 -skipalignmentout -o gth.aln -force
 ```
+It doesn't do multithreads, will take forever to finish. Use ProtHint instead.
+```bash
+module load GCC/9.3.0  OpenMPI/4.0.3
+module load ProtHint/2.6.0-Python-3.8.2
+
+prothint.py ../repeatMasker1/S7.hifiasm.primary.fasta.masked ../Dicsqu_proteins_all.fasta \
+--geneMarkGtf ../genemark.gtf \
+--threads 20
+```
