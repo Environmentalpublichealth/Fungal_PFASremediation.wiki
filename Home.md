@@ -21,4 +21,7 @@ Welcome to the Fungal_PFASremediation wiki!
 
 [[Gap closing - TGS-GapCloser]]
 
+# Genome annotation
 [[Genome annotation - Maker2]]
+
+[[Braker2]]
