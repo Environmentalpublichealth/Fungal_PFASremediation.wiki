@@ -72,3 +72,22 @@ braker.pl --genome=../repeatMasker1/S7.hifiasm.primary.fasta.masked \
 --cores=8 \
 --geneMarkGtf=/scratch/user/jialiyu/PFAS/genomes/annotationS7_Aug2022/genemark.gtf
 ```
+Takes about 2 hours.
+
+# Filtering gene models
+Use gFACs to filter annotated genes (manual: https://gfacs.readthedocs.io/en/latest/Flags/index.html). It uses bioperl, load the program first:
+```bash
+module load GCCcore/10.3.0 BioPerl/1.7.8
+perl ../../../../gFACs/gFACs.pl -f braker_2.1.5_gtf \
+--statistics \
+--min-CDS-size 100 \
+--unique-genes-only \
+--fasta ../repeatMasker1/S7.hifiasm.primary.fasta.masked \
+--allowed-inframe-stop-codons 0 \
+--rem-genes-without-start-and-stop-codon \
+--rem-all-incompletes \
+--get-fasta-without-introns --get-protein-fasta \
+--create-gff3 -p braker_filtered \
+-O ./ \
+../Braker2/braker/braker.gtf
+```
