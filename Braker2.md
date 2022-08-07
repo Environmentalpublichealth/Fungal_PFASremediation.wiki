@@ -29,3 +29,38 @@ prothint.py ../repeatMasker1/S7.hifiasm.primary.fasta.masked ../Dicsqu_proteins_
 --geneMarkGtf ../genemark.gtf \
 --threads 20
 ```
+
+## Run Braker2 with the protein hints
+Braker needs to optimize parameters of Augustus so the Augustus config directory should be writable. I followed [this instruction](https://researchit.las.iastate.edu/how-run-and-configure-braker) to set up the augustus environment:
+```bash
+whereis augustus
+# augustus: /sw/eb/sw/AUGUSTUS/3.4.0-gompi-2020a-Python-3.8.2/bin/augustus
+cd /sw/eb/sw/AUGUSTUS/3.4.0-gompi-2020a-Python-3.8.2/
+# copy augustus folders into my own working directory.
+cp -r bin /scratch/user/jialiyu/PFAS/genomes/Libraries/
+cp -r config/ /scratch/user/jialiyu/PFAS/genomes/Libraries/
+cp -r scripts/ /scratch/user/jialiyu/PFAS/genomes/Libraries/
+# set environment:
+export AUGUSTUS_CONFIG_PATH=/scratch/user/jialiyu/PFAS/genomes/Libraries/config
+export AUGUSTUS_BIN_PATH=/scratch/user/jialiyu/PFAS/genomes/Libraries/bin
+export AUGUSTUS_SCRIPTS_PATH=/scratch/user/jialiyu/PFAS/genomes/Libraries/scripts
+```
+Then I tested braker.pl, but still get this error:
+```txt
+# Sun Aug  7 13:32:42 2022: ERROR: in file /sw/eb/sw/BRAKER/2.1.6-foss-2020a-Python-3.8.2/scripts/braker.pl at line 1710
+AUGUSTUS_CONFIG_PATH/species (in this case /scratch/user/jialiyu/PFAS/genomes/Libraries/config/Dicsqualens) is not writeable.
+```
+I then checked the folder permissions and found they are not writable:
+```bash
+[jialiyu@grace1 Braker2]$ ls -ld /scratch/user/jialiyu/PFAS/genomes/Libraries/config
+# dr-xr-xr-x 7 jialiyu jialiyu 4096 Aug  7 13:30 /scratch/user/jialiyu/PFAS/genomes/Libraries/config
+```
+So I changed the entire `Libraries` directory with write permission:
+```bash
+chmod -R 777 /scratch/user/jialiyu/PFAS/genomes/Libraries/
+[jialiyu@grace1 Braker2]$ ls -ld /scratch/user/jialiyu/PFAS/genomes/Libraries/config/
+# drwxrwxrwx 7 jialiyu jialiyu 4096 Aug  7 13:30 /scratch/user/jialiyu/PFAS/genomes/Libraries/config/
+```
+Now the augustus setup is good and braker can run!
+
+Submit a batch job to run braker!
