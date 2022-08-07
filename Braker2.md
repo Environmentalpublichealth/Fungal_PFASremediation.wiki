@@ -64,3 +64,11 @@ chmod -R 777 /scratch/user/jialiyu/PFAS/genomes/Libraries/
 Now the augustus setup is good and braker can run!
 
 Submit a batch job to run braker!
+```bash
+braker.pl --genome=../repeatMasker1/S7.hifiasm.primary.fasta.masked \
+--species=Dicsqualens --hints=../GTH/prothint_augustus.gff \
+--AUGUSTUS_CONFIG_PATH=/scratch/user/jialiyu/PFAS/genomes/Libraries/config \
+--gff3 \
+--cores=8 \
+--geneMarkGtf=/scratch/user/jialiyu/PFAS/genomes/annotationS7_Aug2022/genemark.gtf
+```
