@@ -13,5 +13,5 @@ The first 20 and last 20 bp show low quality scores, so we trim those bases.
 ```bash
 module load iccifort/2019.5.281  impi/2018.5.288
 module load NanoFilt/2.6.0-Python-3.7.4
-NanoFilt -q 12 –l 500 --headcrop 20 --tailcrop 20 < ../rawdata/S12_nanopore/all_pass.fastq \
+NanoFilt -q 12 -l 500 --headcrop 20 --tailcrop 20 < ../rawdata/S12_nanopore/all_pass.fastq \
 | gzip > nanofilt/trimmed_reads.fastq.gz
