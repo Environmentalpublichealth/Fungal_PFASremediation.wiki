@@ -23,6 +23,8 @@ Welcome to the Fungal_PFASremediation wiki!
 
 [[Gap closing - TGS-GapCloser]]
 
+[[Nanopore assembly]]
+
 # Genome annotation
 [[Genome annotation - Maker2]]
 
