@@ -29,8 +29,14 @@ Map Illumina reads to contigs. There is a template BWA batch script.
 
 Run Pilon
 ```bash
+# bam file must be sorted and indexed
+module load GCC/11.2.0
+module load SAMtools/1.14
+samtools sort S12_Racon.bam > S12_Racon_sorted.bam
+samtools index S12_Racon_sorted.bam
+# run Pilon
 module load Pilon/1.23-Java-11
-java -Xmx$(PILON_MAX_MEM) -XX:+UseConcMarkSweepGC -XX:-UseGCOverheadLimit -jar $EBROOTPILON/pilon.jar --threads $threads --genome $RACON_CONTIGS \
+java -Xmx$PILON_MAX_MEM -XX:+UseConcMarkSweepGC -XX:-UseGCOverheadLimit -jar $EBROOTPILON/pilon.jar --threads $threads --genome $RACON_CONTIGS \
 		--bam $BWA_BAM --outdir $WDIR --output pilon.contigs
 ```
 
