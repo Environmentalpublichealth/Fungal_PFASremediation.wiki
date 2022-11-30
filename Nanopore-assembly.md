@@ -33,3 +33,24 @@ module load Pilon/1.23-Java-11
 java -Xmx$(PILON_MAX_MEM) -XX:+UseConcMarkSweepGC -XX:-UseGCOverheadLimit -jar $EBROOTPILON/pilon.jar --threads $threads --genome $RACON_CONTIGS \
 		--bam $BWA_BAM --outdir $WDIR --output pilon.contigs
 ```
+
+Mapping stats
+```txt
+# Canu
+40350510 + 0 in total (QC-passed reads + QC-failed reads)
+40344678 + 0 primary
+0 + 0 secondary
+5832 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+40245114 + 0 mapped (99.74% : N/A)
+# Racon
+40358826 + 0 in total (QC-passed reads + QC-failed reads)
+40344678 + 0 primary
+0 + 0 secondary
+14148 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+40260368 + 0 mapped (99.76% : N/A)
+# Pilon
+```
