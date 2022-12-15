@@ -29,6 +29,7 @@ prothint.py ../repeatMasker1/S7.hifiasm.primary.fasta.masked ../Dicsqu_proteins_
 --geneMarkGtf ../genemark.gtf \
 --threads 20
 ```
+* protein files from JGI has '*' as stop codon. This creates errors when running prothint. Need to remove it before running. 
 
 ## Run Braker2 with the protein hints
 Braker needs to optimize parameters of Augustus so the Augustus config directory should be writable. I followed [this instruction](https://researchit.las.iastate.edu/how-run-and-configure-braker) to set up the augustus environment:
