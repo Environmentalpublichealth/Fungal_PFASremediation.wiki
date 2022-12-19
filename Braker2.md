@@ -29,7 +29,24 @@ prothint.py ../repeatMasker1/S7.hifiasm.primary.fasta.masked ../Dicsqu_proteins_
 --geneMarkGtf ../genemark.gtf \
 --threads 20
 ```
-* protein files from JGI has '*' as stop codon. This creates errors when running prothint. Need to remove it before running. 
+* ProtHint breaks in the middle because there is not enough space for the temporary files in the working directory. Get help from the HPRC and set the working directory to $TMPDIR, which creates a folder in /tmp/ in the compute node. Then all the output files are written in there. We have to cp files to the current directory after the prohint scripts. 
+
+```bash
+module load GCC/9.3.0  OpenMPI/4.0.3
+module load ProtHint/2.6.0-Python-3.8.2
+
+prothint.py \
+../repeatmasker_repeatscout/S12_ONT.pilon.chr.fasta.masked \
+../fungi/Pvar.proteins.fasta \
+--fungus \
+--geneMarkGtf GeneMark_ES/genemark.gtf \
+--threads 24 \
+--workdir $TMPDIR \
+--cleanup
+
+cp -r $TMPDIR/* $SCRATCH/PFAS/genomes/annotationS12_Nov2022/prothints
+```
+
 
 ## Run Braker2 with the protein hints
 Braker needs to optimize parameters of Augustus so the Augustus config directory should be writable. I followed [this instruction](https://researchit.las.iastate.edu/how-run-and-configure-braker) to set up the augustus environment:
