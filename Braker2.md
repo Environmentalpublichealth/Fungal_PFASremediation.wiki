@@ -103,7 +103,6 @@ perl ../../../../gFACs/gFACs.pl -f braker_2.1.5_gtf \
 --fasta ../repeatMasker1/S7.hifiasm.primary.fasta.masked \
 --allowed-inframe-stop-codons 0 \
 --rem-genes-without-start-and-stop-codon \
---rem-all-incompletes \
 --get-fasta-without-introns --get-protein-fasta \
 --create-gff3 -p braker_filtered \
 -O ./ \
