@@ -108,3 +108,19 @@ perl ../../../../gFACs/gFACs.pl -f braker_2.1.5_gtf \
 -O ./ \
 ../Braker2/braker/braker.gtf
 ```
+
+S12 is annotated with Braker 2.1.6. The brake gtf format somehow miss gene information, only have exons and introns...gFACs cannot recognize it correctly. Instead, gFACs is filtering the augustus gff output. 
+```bash
+module load GCCcore/10.3.0 BioPerl/1.7.8
+perl /scratch/user/jialiyu/gFACs/gFACs.pl -f braker_2.1.5_gtf \
+--statistics \
+--min-CDS-size 100 \
+--unique-genes-only \
+--fasta repeatmasker_repeatscout/S12_ONT.pilon.chr.fasta.masked \
+--rem-genes-without-start-and-stop-codon \
+--rem-all-incompletes \
+--get-fasta-without-introns --get-protein-fasta \
+--create-gff3 -p braker_filtered \
+-O gFACs/ \
+Braker2/augustus.hints.gff3
+```
