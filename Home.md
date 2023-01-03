@@ -29,3 +29,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Genome annotation - Maker2]]
 
 [[Braker2]]
+
+[[Filtering gene models]]
