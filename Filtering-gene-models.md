@@ -61,3 +61,16 @@ diamond blastp -q gFACs/braker_filtered_genes.fasta.faa -d /scratch/data/bio/dia
 Takes ~ 30 min too. 
 
 Take the results and filter through R script to retain gene models with a score > 50 and the hit covers at least 25% of length of the gene models.
+
+A list of filtered genes were generated, one gene ID per line. A total of 10,490 genes are included. Proteins from these genes were extracted:
+```bash
+module load GCC/10.2.0
+module load seqtk
+seqtk subseq braker_filtered_genes.fasta.faa filtered_geneID.tsv > braker_filtered_function_filtered.genes.faa
+```
+Check number of genes
+```bash
+grep -c '>' braker_filtered_function_filtered.genes.faa
+#10490
+```
+Do the same for CDS, gff files
