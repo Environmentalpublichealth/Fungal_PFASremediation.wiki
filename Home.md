@@ -1,6 +1,6 @@
 Welcome to the Fungal_PFASremediation wiki!
 
-# HiFi PacBio Genome Assembly
+# Genome Assembly
 [[Long read QC]]
 
 [[Trim and filter nanopore sequences]]
@@ -31,3 +31,5 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Braker2]]
 
 [[Filtering gene models]]
+
+[[Functional annotation]]
