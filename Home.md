@@ -33,3 +33,10 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Filtering gene models]]
 
 [[Functional annotation]]
+
+# Comparative genomics
+[[compare proteins]]
+
+[[Compare between genomes]]
+
+[[Variant calling]]
