@@ -40,3 +40,6 @@ Welcome to the Fungal_PFASremediation wiki!
 [[Compare between genomes]]
 
 [[Variant calling]]
+
+# Secretome prediction
+[[Predicting secreted proteins from genome]]
