@@ -21,3 +21,15 @@ signalp6 --fastafile S12_proteins.fa \
 --format txt \
 --write_procs 8
 ```
+Takes ~ 2 hours and prodicted 704 proteins have signal peptides. Score results in `prediction_results.txt` and positive protein sequences are output in `processed_entries.fasta`.
+
+Next, we use TMHMM to predict transmembrane regions from these 704 proteins and filter out possible TM proteins.
+### TMHMM
+```bash
+module load GCC/11.2.0  OpenMPI/4.1.1
+module load TMHMM/2.0c
+mkdir TMHMM
+cd TMHMM
+tmhmm ../SignalP_results/processed_entries.fasta > tmhmm_outputs.txt
+```
+Finished in a few minutes. It outputs text about whether detect transmembrane domains in the protein. Use a python script to pull out those without TM domain. 
