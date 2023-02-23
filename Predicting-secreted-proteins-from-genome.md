@@ -33,3 +33,5 @@ cd TMHMM
 tmhmm ../SignalP_results/processed_entries.fasta > tmhmm_outputs.txt
 ```
 Finished in a few minutes. It outputs text about whether detect transmembrane domains in the protein. Use a python script to pull out those without TM domain. 
+
+Obtained 570 proteins without TM.
