@@ -35,3 +35,28 @@ tmhmm ../SignalP_results/processed_entries.fasta > tmhmm_outputs.txt
 Finished in a few minutes. It outputs text about whether detect transmembrane domains in the protein. Use a python script to pull out those without TM domain. 
 
 Obtained 570 proteins without TM.
+
+Extract the 570 protein sequences by ID from last step. Each ID is listed in one line.
+```bash
+module purge
+module load GCC/10.2.0
+module load seqtk
+seqtk subseq ../SignalP_results/processed_entries.fasta out.txt > noTM_proteins.fasta
+```
+Then we will prediction the subcellular location of these protein to further filter them.
+
+### TargetP and WolfPsort
+I can't find targetP module on HPC, then I used the webtool: https://services.healthtech.dtu.dk/service.php?TargetP-2.0
+
+7 proteins predicted as mTP
+
+Run WolfPsort
+```bash
+module load WoLFPSort/0.2
+wolfPredict -h
+```
+Doesn't work and cannot find any manual about this standalone program...Use a new protein called Deeploc2.0 (https://academic.oup.com/bioinformatics/article/33/21/3387/3931857) on the web server. It takes max 500 proteins, so I split the 570 proteins into two files, and submit to the web tool.
+```bash
+head -n 500 noTM_proteins.fasta > noTM_proteins1-500.fasta
+tail -n +501 noTM_proteins.fasta > noTM_proteins500-end.fasta
+```
