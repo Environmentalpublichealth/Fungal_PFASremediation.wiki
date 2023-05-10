@@ -34,6 +34,8 @@ Welcome to the Fungal_PFASremediation wiki!
 
 [[Functional annotation]]
 
+[[Density map and circos]]
+
 # Comparative genomics
 [[compare proteins]]
 
