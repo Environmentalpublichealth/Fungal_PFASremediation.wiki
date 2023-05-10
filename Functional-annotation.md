@@ -22,3 +22,11 @@ for file in xa*; do grep -c '>' $file; done
 #490
 ```
 Then submit each file to interproscan to assign gene functions.
+
+### Run EggNog
+On terra
+```bash
+module load eggnog-mapper/2.1.7-foss-2021b
+emapper.py -i S12.fa -o S12 --output_dir EggNog --cpu 8 --data_dir /scratch/data/bio/eggnogg-mapper --go_evidence all
+```
+Run batch job.
