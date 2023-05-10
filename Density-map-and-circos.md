@@ -54,7 +54,7 @@ grep -w 'tig00000008_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.funct
 ```
 # Run DensityMap program
 ```bash
-perl DensityMap/DensityMap.pl -i S12.function_filtered.genes.sorted.fixed.gff -ty 'mRNA=fused' -o geneDensity.svg -ba white -sc 10000 -sh 100
+perl DensityMap/DensityMap.pl -i S12.function_filtered.genes.sorted.fixed.gff -ty 'mRNA=fused' -o geneDensity.svg -ba white -sc 20000 -sh 50
 ```
 Two output files were generated, .svg is a heatmap plot and .csv is data can be used for circos later.
 
@@ -64,4 +64,28 @@ Convert the DensityMap output to a bedgraph format for circos plot using the old
 mkdir circos
 conda deactivate # densitymap environment do not have python installed
 python edit_density.py densityMap/repeats_hap1.csv circos/repeats_hap1.bg
+```
+
+# Repeat density
+The RepeatMasker program produced a gff2 version output. We can use the 'rmOutToGFF3.pl' in util to convert output to gff3 format.
+```bash
+module load GCC/10.2.0  OpenMPI/4.0.5
+module load RepeatMasker/4.1.2-p1
+which RepeatMasker
+# this tells us where is RepeatMasker program located
+perl /sw/eb/sw/RepeatMasker/4.1.2-p1-foss-2020b/util/rmOutToGFF3.pl S12_ONT.pilon.chr.fasta.out > S12S12_ONT.pilon.chr.repeats.gff3
+```
+The content in gff3 file should look like this:
+```txt
+##gff-version 3
+##sequence-region tig00000001_pilon 1 7430857
+tig00000001_pilon       RepeatMasker    dispersed_repeat        1       108     85      +       .       Target=(CCTAAC)n 1 107
+tig00000001_pilon       RepeatMasker    dispersed_repeat        7844    7912    17      +       .       Target=(ATAATAA)n 1 65
+tig00000001_pilon       RepeatMasker    dispersed_repeat        8075    8122    13      +       .       Target=(ATAAT)n 1 46
+tig00000001_pilon       RepeatMasker    dispersed_repeat        8945    9106    31      +       .       Target=(TTAAG)n 1 155
+```
+Then run the DensityMap.pl using this gff3 file for the repeat density
+```bash
+perl DensityMap/DensityMap.pl -i genome/S12_ONT.pilon.chr.repeats.gff3 -ty 'dispersed_repeat=fused' -o repeatDensity.svg -ba white -sc 20000 -sh 50
+# it will detect the optimal plot size and ask if you agree it. An svg plot is generated and a csv file is saved for data.
 ```
