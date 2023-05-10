@@ -43,5 +43,25 @@ Add the contig size information on top of the sorted gff3 to include this inform
 ```
 Re-order the size and gene annotation, all chromosomes have to start with the size first
 ```bash
-grep -w 'tig00000001_pilon' S12.function_filtered.genes.sorted.gff3 > S12.function_filtered.genes.sorted.fixed.gff3
+grep -w 'tig00000001_pilon' S12.function_filtered.genes.sorted.gff3 > S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000002_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000003_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000004_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000005_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000006_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000007_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+grep -w 'tig00000008_pilon' S12.function_filtered.genes.sorted.gff3 >> S12.function_filtered.genes.sorted.fixed.gff
+```
+# Run DensityMap program
+```bash
+perl DensityMap/DensityMap.pl -i S12.function_filtered.genes.sorted.fixed.gff -ty 'mRNA=fused' -o geneDensity.svg -ba white -sc 10000 -sh 100
+```
+Two output files were generated, .svg is a heatmap plot and .csv is data can be used for circos later.
+
+# Modify the output data
+Convert the DensityMap output to a bedgraph format for circos plot using the old python script [edit_density.py](https://github.com/statonlab/blueberry-berry-development/blob/master/scripts/edit_density.py).
+```bash
+mkdir circos
+conda deactivate # densitymap environment do not have python installed
+python edit_density.py densityMap/repeats_hap1.csv circos/repeats_hap1.bg
 ```
