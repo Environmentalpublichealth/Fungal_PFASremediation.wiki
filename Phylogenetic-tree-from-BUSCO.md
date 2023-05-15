@@ -104,11 +104,15 @@ working_dir=`pwd`/working_singlenode            # RAxML only accepts absolute pa
 [ -d $working_dir ] || mkdir $working_dir       # make working_dir if it doesn't exist
 
 ################################### COMMANDS ###################################
+mkdir RAxML
 for file in MSA/*
 do
+sed -i 's/|.*//g' $file
 input_dna_phy=$file
-base=$(basename $file | sed 's/_MSA.fa/g')
+base=$(basename $file | sed 's/_MSA.fa//g')
 output_suffix="${base}-bestTree"
 mpiexec -perhost $perhost -np $mpi_threads raxmlHPC -T $pthreads -m $model -p $p_seed -s $input_dna_phy -N $num_runs -n $output_suffix -w $working_dir
+mv $working_dir/RAxML_bestTree.${base}-bestTree RAxML
+rm $working_dir/*bestTree.RUN.*
 done
 ```
