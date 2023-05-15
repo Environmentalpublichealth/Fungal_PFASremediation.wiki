@@ -83,6 +83,32 @@ module load Clustal-Omega/1.2.4
 for file in busco_aa/*fasta
 do
 base=$(basename $file | sed 's/_aa.fasta//g')
-clustalo -i $file -o MSA/$base_MSA.fa -v --outfmt=fa --threads=8
+clustalo -i $file -o MSA/${base}_MSA.fa -v --outfmt=fa --threads=8
+done
+```
+## Build gene trees
+```bash
+module load iccifort/2019.5.281 impi/2018.5.288 RAxML/8.2.12-hybrid-avx2
+
+model='GTRGAMMA'                # see manual for many available options
+algorithm='a'                   # see manual for many available options
+p_seed=12345                    # random seed for parsimony inferences
+num_runs=100                    # number of alternative runs on distinct starting trees
+
+mpi_threads=$(( $SLURM_JOB_NUM_NODES * $SLURM_NTASKS_PER_NODE ))    # number of raxmlHPC commands across all nodes
+perhost=$SLURM_NTASKS_PER_NODE  # number of raxmlHPC commands per node
+pthreads=$SLURM_CPUS_PER_TASK   # number of threads per raxmlHPC command
+
+########## OUTPUTS #########
+working_dir=`pwd`/working_singlenode            # RAxML only accepts absolute path names, not relative ones
+[ -d $working_dir ] || mkdir $working_dir       # make working_dir if it doesn't exist
+
+################################### COMMANDS ###################################
+for file in MSA/*
+do
+input_dna_phy=$file
+base=$(basename $file | sed 's/_MSA.fa/g')
+output_suffix="${base}-bestTree"
+mpiexec -perhost $perhost -np $mpi_threads raxmlHPC -T $pthreads -m $model -p $p_seed -s $input_dna_phy -N $num_runs -n $output_suffix -w $working_dir
 done
 ```
