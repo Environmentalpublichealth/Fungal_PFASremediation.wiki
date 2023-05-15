@@ -72,7 +72,6 @@ rm *faa
 #SBATCH --job-name=clustalo         # job name
 #SBATCH --time=8:00:00           # max job run time
 #SBATCH --nodes=1                   # total number of nodes for job
-#SBATCH --ntasks-per-node=12        # tasks (commands) per compute node
 #SBATCH --cpus-per-task=8           # CPUs (threads) per command
 #SBATCH --mem=16G                  # total memory
 #SBATCH --output=stdout.%x.%j       # save stdout to file
