@@ -67,4 +67,23 @@ rm *faa
 ```
 ## Run sequence alignment for each gene
 ```bash
+#!/bin/bash
+#SBATCH --export=NONE               # do not export current env to the job
+#SBATCH --job-name=clustalo         # job name
+#SBATCH --time=8:00:00           # max job run time
+#SBATCH --nodes=1                   # total number of nodes for job
+#SBATCH --ntasks-per-node=12        # tasks (commands) per compute node
+#SBATCH --cpus-per-task=8           # CPUs (threads) per command
+#SBATCH --mem=16G                  # total memory
+#SBATCH --output=stdout.%x.%j       # save stdout to file
+#SBATCH --error=stderr.%x.%j        # save stderr to file
+
+mkdir MSA
+module load icc/2018.3.222-GCC-7.3.0-2.30  impi/2018.3.222
+module load Clustal-Omega/1.2.4
+for file in busco_aa/*fasta
+do
+base=$(basename $file | sed 's/_aa.fasta//g')
+clustalo -i $file -o MSA/$base_MSA.fa -v --outfmt=fa --threads=8
+done
 ```
