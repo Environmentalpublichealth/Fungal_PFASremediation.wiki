@@ -41,6 +41,8 @@ Welcome to the Fungal_PFASremediation wiki!
 
 [[Compare between genomes]]
 
+[[Phylogenetic tree from BUSCO]]
+
 [[Variant calling]]
 
 # Secretome prediction
