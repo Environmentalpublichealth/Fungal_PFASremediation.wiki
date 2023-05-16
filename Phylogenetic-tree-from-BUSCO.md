@@ -58,7 +58,7 @@ Then we only use the sequences from the final IDs and combine the same gene from
 ```bash
 cd busco_aa
 while read line; do
-cat ??????_${line}.faa >> ${line}_aa.fasta;
+cat *_${line}.faa >> ${line}_aa.fasta;
 done<../final_busco_ids.txt
 # count the aa.fasta file number
 ls *aa.fasta | wc # print 753 - the correct number
