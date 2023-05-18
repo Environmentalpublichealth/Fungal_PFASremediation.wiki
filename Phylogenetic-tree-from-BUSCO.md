@@ -1,4 +1,4 @@
-analysis is stored at `$SCRATCH/PFAS/genomes/assemblyS12_Nov2022`.
+analysis is stored at `$SCRATCH/PFAS/genomes/assemblyS12_Nov2022`. Use the pipeline modified from [this tutorial](https://bioinformaticsworkbook.org/phylogenetics/reconstructing-species-phylogenetic-tree-with-busco-genes-using-maximum-liklihood-method.html)
 
 ## Run BUSCO on genome data
 Collect Paecilomyces genome sequences summarized in https://doi.org/10.3390/jof9030285. One genome JAGJCD000000000.1 was removed by NCBI due to contaminations.
@@ -116,3 +116,20 @@ mv $working_dir/RAxML_bestTree.${base}-bestTree RAxML
 rm $working_dir/*bestTree.RUN.*
 done
 ```
+This takes more than 24 hrs to finish. Count the file number in `RAxML` to see if all gene generated a tree file.
+```bash
+ls RAxML/ | wc
+#    753     753   27709
+```
+Merge all gene trees to a single file
+```bash
+cat RAxML/* > busco_genes_ML.tree
+```
+Generate a species tree using [ASTRAL](https://www.ncbi.nlm.nih.gov/pubmed/25161245). 
+```bash
+# install ASTRAL following the instruction. Download the zip file and decompress it. It should be ready to use.
+# ASTRAL runs with java, we need to load java 
+module load Java
+java -jar $SCRATCH/Astral/astral.5.7.8.jar --input busco_genes_ML.tree --output busco_genes_ASTRAL_spp.tree
+```
+A species tree file is generated and we visualize the file in R.
