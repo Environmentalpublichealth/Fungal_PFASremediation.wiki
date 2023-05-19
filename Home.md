@@ -36,6 +36,8 @@ Welcome to the Fungal_PFASremediation wiki!
 
 [[Density map and circos]]
 
+[[Search TIR repeats]]
+
 # Comparative genomics
 [[compare proteins]]
 
