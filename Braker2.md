@@ -47,6 +47,15 @@ prothint.py \
 cp -r $TMPDIR/* $SCRATCH/PFAS/genomes/annotationS12_Nov2022/prothints
 ```
 
+**GeneMark license key expires after a year!!** Download the license key from http://exon.gatech.edu/genemark/license_download.cgi. 
+* Choose any software and enter email information, then it will take you to the next download page.
+* Just download the 64_bit key, no need to download entire software.
+* Unzip the `gm_key_64.gz` file and move it to home directory as `.gm_key`
+```bash
+gunzip gm_key_64.gz
+mv gm_key_64 ~/.gm_key
+```
+
 
 ## Run Braker2 with the protein hints
 Braker needs to optimize parameters of Augustus so the Augustus config directory should be writable. I followed [this instruction](https://researchit.las.iastate.edu/how-run-and-configure-braker) to set up the augustus environment:
