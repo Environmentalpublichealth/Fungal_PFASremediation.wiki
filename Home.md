@@ -49,3 +49,6 @@ Welcome to the Fungal_PFASremediation wiki!
 
 # Secretome prediction
 [[Predicting secreted proteins from genome]]
+
+# Gene expression analysis
+[[Verifiy qPCR primers off-targets]]
