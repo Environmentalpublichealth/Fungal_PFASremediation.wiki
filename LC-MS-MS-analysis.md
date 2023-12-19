@@ -13,3 +13,27 @@ module load OpenMS
 cd mzML
 FileConverter -in /path/to/input/MSfile.mzML -out /path/to/output/MSfile.mzXML
 ```
+
+Run everything in one batch
+```bash
+module load Mono
+module load OpenMS
+file=/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/121723_BL_9.raw
+BASE=$(basename $file | sed ''s/.raw//g'')
+# convert raw to mzML
+mono $SCRATCH/software/ThermoRawFileParser1.4.2/ThermoRawFileParser.exe -i=$file -o=/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/ -f=2
+# convert mzML to mzXML
+FileConverter -in /scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/$BASE.mzML -out /scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/$BASE.mzXML
+
+# run prolucid
+module load Java
+
+java -Xmx2560M -jar /scratch/user/jialiyu/software/prolucid13/ProLuCID1_3.jar \
+/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/$BASE.mzXML \
+./search.xml 2
+
+```
+## Run percolator
+```bash
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux percolator --search-input concatenated --overwrite T --output-dir sample1 /path/to/sqt
+```
