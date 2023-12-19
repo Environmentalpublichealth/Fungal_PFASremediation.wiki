@@ -52,3 +52,6 @@ Welcome to the Fungal_PFASremediation wiki!
 
 # Gene expression analysis
 [[Verifiy qPCR primers off-targets]]
+
+# Proteomics
+[[LC-MS/MS analysis]]
