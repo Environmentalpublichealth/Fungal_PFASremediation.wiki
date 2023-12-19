@@ -5,7 +5,7 @@ Raw files stored at `/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023
 module load Mono
 cd /scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219
 mkdir mzML
-mono $SCRATCH/software/ThermoRawFileParser1.4.2/ThermoRawFileParser.exe -d=./ -o=mzML/ -f=2
+mono $SCRATCH/software/ThermoRawParser1.4.2/ThermoRawFileParser.exe -d=./ -o=mzML/ -f=2
 ```
 Convert mzML to mzXML
 ```bash
@@ -21,7 +21,7 @@ module load OpenMS
 file=/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/121723_BL_9.raw
 BASE=$(basename $file | sed ''s/.raw//g'')
 # convert raw to mzML
-mono $SCRATCH/software/ThermoRawFileParser1.4.2/ThermoRawFileParser.exe -i=$file -o=/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/ -f=2
+mono $SCRATCH/software/ThermoRawParser1.4.2/ThermoRawFileParser.exe -i=$file -o=/scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/ -f=2
 # convert mzML to mzXML
 FileConverter -in /scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/$BASE.mzML -out /scratch/user/jialiyu/projects/PFAS/proteomics_S12_July2023/rawdata/20231219/mzML/$BASE.mzXML
 
