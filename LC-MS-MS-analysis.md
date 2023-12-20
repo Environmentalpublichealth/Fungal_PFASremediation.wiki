@@ -14,6 +14,11 @@ cd mzML
 FileConverter -in /path/to/input/MSfile.mzML -out /path/to/output/MSfile.mzXML
 ```
 
+## Generate index file
+```bash
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse S12_contaminations.fasta Crux_idx/ --overwrite T --mods-spec C+57.02146 --missed-cleavages 1
+```
+
 Run everything in one batch
 ```bash
 module load Mono
