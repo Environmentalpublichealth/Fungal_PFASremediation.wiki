@@ -38,6 +38,9 @@ java -Xmx2560M -jar /scratch/user/jialiyu/software/prolucid13/ProLuCID1_3.jar \
 ./search.xml 2
 
 ```
+It takes forever to run because we have over 200 million MS each file. The algorithm could not get everything done in a timely manner. I switch to another program crux, which used Sequest scoring and optimized it in the way to recover the highest number of proteins.
+
+
 ## Run percolator
 ```bash
 /scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux percolator --search-input concatenated --overwrite T --output-dir sample1 /path/to/sqt
