@@ -1,5 +1,7 @@
 Welcome to the Fungal_PFASremediation wiki!
 
+Move everything in Terra to Faster on May 1st, 2024. 
+
 # Genome Assembly
 [[Long read QC]]
 
