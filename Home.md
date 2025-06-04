@@ -57,3 +57,6 @@ Move everything in Terra to Faster on May 1st, 2024.
 
 # Proteomics
 [[LC-MS/MS analysis]]
+
+# Binding affinity
+[[Docking]]
